@@ -3,8 +3,8 @@
 ## Grupo e tema
 
 - **Tema:** cardápio de hamburgueria (login, cadastro de produtos e listagem)
-- **Integrantes:** _preencha com os nomes do grupo_
-- **Links:** repositório: _GitHub_ · aplicação: _URL da Vercel_
+- **Integrantes:** Cauã Henrique Cardoso
+- **Links:** https://github.com/cardoso-chc/hamburgueria · https://hamburgueria-nu-one.vercel.app
 
 ## Stack
 
@@ -46,17 +46,17 @@ hamburgueria/
 ### Backend
 ```bash
 cd backend
-cp .env.example .env  
+cp .env.example .env
 npm install
-npm run dev        
+npm run dev
 ```
 
 ### Frontend
 ```bash
 cd frontend
-cp .env.example .env    
+cp .env.example .env
 npm install
-npm run dev            
+npm run dev
 ```
 
 ## Deploy
@@ -101,11 +101,13 @@ Os `.gitignore` já impedem o envio de `.env` e `node_modules`.
 
 ## Uso de IA — exemplos de prompts
 
-> **Substitua pelos prompts que o grupo realmente usou.** Os abaixo são modelos para você adaptar ao que de fato fez.
+Ferramenta usada: Claude (Anthropic), como copiloto para gerar a estrutura inicial, depurar erros e orientar o deploy. O código foi revisado e o sistema testado em produção.
 
-1. **Estrutura da API:** "Crie um backend Express com Mongoose, rotas de login com JWT e bcrypt, e uma rota protegida de produtos. Use `process.env.PORT` e CORS para um domínio específico."
-   _Ajuda:_ gerou a estrutura inicial; o grupo revisou o fluxo de autenticação e entendeu por que a mensagem de erro do login é a mesma para e-mail ou senha incorretos.
-2. **Erro de CORS em produção:** "Meu frontend na Vercel recebe erro de CORS ao chamar a API na Railway. Como resolver?"
-   _Ajuda:_ explicou que a origem precisa estar permitida no Express; foi criada a variável `FRONTEND_URL`.
-3. **404 ao recarregar página:** "Ao atualizar `/produtos` na Vercel dá 404. Como corrigir?"
-   _Ajuda:_ indicou o `vercel.json` com rewrite para `index.html`, já que o React Router roda no navegador.
+1. **Erro ao criar o usuário do banco no MongoDB Atlas:** informei que o Atlas mostrava a mensagem "You must choose at least one role or privilege." e enviei um print da tela de usuários.
+   _Como a IA ajudou:_ explicou que faltava escolher a permissão do usuário e indicou o caminho para fazer isso. Ao analisar o print, percebeu que o usuário estava com a permissão `readAnyDatabase`, que só permite leitura, e orientou a trocar para `readWriteAnyDatabase`, necessária para gravar usuários e produtos.
+
+2. **Erro "Failed to fetch" no cadastro em produção:** informei que, no site da Vercel, a tela de cadastro mostrava "Failed to fetch".
+   _Como a IA ajudou:_ explicou que era um bloqueio de CORS: o backend na Railway só aceita requisições do domínio configurado. Foi resolvido criando a variável `FRONTEND_URL` na Railway com o endereço do site na Vercel.
+
+3. **Deploy sem poder instalar nada:** no computador da escola o comando `npm` não era reconhecido e não dava para instalar o Node.js.
+   _Como a IA ajudou:_ sugeriu pular o teste local e fazer o deploy só pelo navegador: código no GitHub, backend na Railway (Root Directory `backend` e variáveis de ambiente) e frontend na Vercel (`VITE_API_URL` apontando para a Railway). Também alertou para não enviar o `.env` com a senha do banco para o GitHub.
